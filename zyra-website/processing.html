@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zyra AI Processing</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Background */
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#7b5cff,#ff4b8b,#ff8c42,#ff6f9c);
+    background-size:400% 400%;
+    animation:bgMove 6s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Card */
+.box{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:300px;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Title */
+h2{
+    margin-bottom:15px;
+}
+
+/* Loader */
+.loader{
+    width:60px;
+    height:60px;
+    border:5px solid rgba(255,255,255,0.3);
+    border-top:5px solid white;
+    border-radius:50%;
+    margin:auto;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+/* Steps */
+.step{
+    margin-top:15px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* Highlight current step */
+.active{
+    font-weight:600;
+    color:#fff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>🤖 Analyzing Your Style...</h2>
+
+<div class="loader"></div>
+
+<div class="step active" id="step1">Scanning body shape...</div>
+<div class="step" id="step2">Detecting colours...</div>
+<div class="step" id="step3">Generating outfit suggestions...</div>
+
+</div>
+
+<script>
+
+// Step animation
+setTimeout(()=>{
+    document.getElementById("step1").classList.remove("active");
+    document.getElementById("step2").classList.add("active");
+},1500);
+
+setTimeout(()=>{
+    document.getElementById("step2").classList.remove("active");
+    document.getElementById("step3").classList.add("active");
+},3000);
+
+// Redirect
+setTimeout(()=>{
+    window.location="recommendation.html";
+},4500);
+
+</script>
+
+</body>
+</html>

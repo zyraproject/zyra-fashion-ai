@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About Zyra</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#7b5cff,#ff4b8b,#ff8c42);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.phone{
+    width:380px;
+    height:720px;
+    background:white;
+    border-radius:25px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* Topbar */
+.topbar{
+    padding:15px;
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    color:white;
+    display:flex;
+    align-items:center;
+}
+
+.back{
+    margin-right:10px;
+    cursor:pointer;
+}
+
+.title{
+    font-weight:600;
+}
+
+/* Content */
+.content{
+    flex:1;
+    padding:20px;
+    overflow:auto;
+}
+
+/* Section */
+.section{
+    margin-bottom:20px;
+}
+
+.section h3{
+    margin-bottom:8px;
+}
+
+.section p{
+    font-size:13px;
+    color:#555;
+}
+
+/* Team */
+.member{
+    background:#f9f9f9;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+.name{
+    font-weight:600;
+}
+
+.role{
+    font-size:12px;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- Topbar -->
+<div class="topbar">
+<div class="back" onclick="goBack()">⬅</div>
+<div class="title">ℹ️ About Zyra</div>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+<!-- About -->
+<div class="section">
+<h3>About Zyra</h3>
+<p>Zyra is an AI-powered fashion stylist platform that helps users choose the best outfits based on body type, color, and trends. Our goal is to make fashion simple, smart, and accessible to everyone.</p>
+</div>
+
+<!-- Founder -->
+<div class="section">
+<h3>Founder & CEO</h3>
+
+<div class="member">
+<div class="name">Vyshali Kandhikonda</div>
+<div class="role">Founder & CEO</div>
+<p style="font-size:12px;color:#666;margin-top:5px;">
+Passionate entrepreneur building innovative solutions in AI and fashion technology.
+</p>
+</div>
+
+</div>
+
+<!-- Team -->
+<div class="section">
+<h3>Our Team</h3>
+
+<div class="member">
+<div class="name">Vennela</div>
+<div class="role">AI Engineers</div>
+</div>
+
+<div class="member">
+<div class="name">medha</div>
+<div class="role">UI/UX Designers</div>
+</div>
+
+<div class="member">
+<div class="name">Vyshu&Manjusha</div>
+<div class="role">Growth & Strategy</div>
+</div>
+
+</div>
+
+<!-- Vision -->
+<div class="section">
+<h3>Our Vision</h3>
+<p>To become the world's leading AI fashion assistant and help millions of users make better style decisions instantly.</p>
+</div>
+
+<!-- Mission -->
+<div class="section">
+<h3>Our Mission</h3>
+<p>To combine AI technology with fashion and provide personalized styling solutions for everyone.</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+function goBack(){
+    window.location="profile.html";
+}
+</script>
+
+</body>
+</html>

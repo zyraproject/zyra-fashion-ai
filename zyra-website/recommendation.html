@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zyra Recommendations</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#7b5cff,#ff4b8b,#ff8c42);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.phone{
+    width:380px;
+    height:720px;
+    background:white;
+    border-radius:25px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+.topbar{
+    padding:18px;
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    color:white;
+    text-align:center;
+    font-weight:600;
+}
+
+.content{
+    flex:1;
+    padding:20px;
+}
+
+.title{
+    text-align:center;
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+.card{
+    background:#f9f9f9;
+    border-radius:16px;
+    padding:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.item{
+    background:white;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin-top:10px;
+    cursor:pointer;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.primary{
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    color:white;
+}
+
+.secondary{
+    background:#333;
+    color:white;
+}
+
+.share{
+    background:#eee;
+}
+
+.navbar{
+    height:70px;
+    background:#fafafa;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.icon{
+    text-align:center;
+    font-size:13px;
+    text-decoration:none;
+    color:#555;
+}
+
+.icon.active{
+    color:#ff4b8b;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<div class="topbar">
+✨ AI Recommendation
+</div>
+
+<div class="content">
+
+<div class="title">Your Perfect Outfit</div>
+
+<div class="card" id="result">
+
+<!-- Default content (will be replaced if AI result exists) -->
+<div class="item">👕 Shirt <span>White Casual Shirt</span></div>
+<div class="item">👖 Pant <span>Slim Fit Blue Jeans</span></div>
+<div class="item">👟 Shoes <span>White Sneakers</span></div>
+<div class="item">⌚ Accessories <span>Black Watch</span></div>
+
+</div>
+
+<button class="btn primary" onclick="window.location='virtual.html'">
+Try Virtual Outfit
+</button>
+
+<button class="btn secondary" onclick="saveOutfit()">
+Save Outfit
+</button>
+
+<button class="btn share" onclick="shareOutfit()">
+Share
+</button>
+
+</div>
+
+<div class="navbar">
+
+<a href="dashboard.html" class="icon">
+🏠<br>Home
+</a>
+
+<a href="camera.html" class="icon">
+📷<br>Camera
+</a>
+
+<a href="categories.html" class="icon">
+📂<br>Categories
+</a>
+
+<a href="profile.html" class="icon active">
+👤<br>Profile
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+// ✅ Load AI outfit from localStorage
+window.onload = function(){
+    let outfit = localStorage.getItem("outfit");
+
+    if(outfit){
+        document.getElementById("result").innerHTML =
+        `<div class="item">✨ Outfit <span>${outfit}</span></div>`;
+    }
+};
+
+function saveOutfit(){
+    alert("Outfit saved to your closet!");
+}
+
+function shareOutfit(){
+    alert("Share feature coming soon!");
+}
+
+</script>
+
+</body>
+</html>

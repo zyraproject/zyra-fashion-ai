@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zyra Profile</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#7b5cff,#ff4b8b,#ff8c42);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.phone{
+    width:380px;
+    height:720px;
+    background:white;
+    border-radius:25px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* Header */
+.header{
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    padding:25px 15px;
+    text-align:center;
+    color:white;
+}
+
+.profile-img{
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    border:3px solid white;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+.name{
+    font-size:16px;
+    font-weight:600;
+}
+
+/* Menu */
+.menu{
+    flex:1;
+    padding:15px;
+    overflow:auto;
+}
+
+.item{
+    background:#f9f9f9;
+    padding:14px;
+    border-radius:12px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.item:hover{
+    background:#ffe3ef;
+}
+
+.text{
+    font-size:14px;
+}
+
+/* Logout */
+.logout{
+    background:#fff0f3;
+    color:#ff4b8b;
+    font-weight:600;
+}
+
+/* Navbar */
+.navbar{
+    height:70px;
+    background:#fafafa;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.icon{
+    text-align:center;
+    font-size:13px;
+    text-decoration:none;
+    color:#555;
+}
+
+.icon.active{
+    color:#ff4b8b;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- Header -->
+<div class="header">
+<img src="profile.png" class="profile-img">
+<div class="name">vyshu</div>
+</div>
+
+<!-- Menu -->
+<div class="menu">
+
+<div class="item" onclick="goPage('customer-care.html')">
+<span class="text">📞 Customer Care</span>
+<span>➡️</span>
+</div>
+
+<div class="item" onclick="goPage('rewards.html')">
+<span class="text">🎁 Rewards</span>
+<span>➡️</span>
+</div>
+
+<!-- ✅ FIXED REFERRAL LINK -->
+<div class="item" onclick="goPage('referral.html')">
+<span class="text">👥 Referral Program</span>
+<span>➡️</span>
+</div>
+
+<div class="item" onclick="goPage('about.html')">
+<span class="text">ℹ️ About Us</span>
+<span>➡️</span>
+</div>
+
+<div class="item" onclick="goPage('terms.html')">
+<span class="text">📄 Terms & Conditions</span>
+<span>➡️</span>
+</div>
+
+<div class="item logout" onclick="logout()">
+<span class="text">🚪 Logout</span>
+</div>
+
+</div>
+
+<!-- Navbar -->
+<div class="navbar">
+
+<a href="dashboard.html" class="icon">
+🏠<br>Home
+</a>
+
+<a href="camera.html" class="icon">
+📷<br>Camera
+</a>
+
+<a href="categories.html" class="icon">
+📂<br>Categories
+</a>
+
+<a href="profile.html" class="icon active">
+👤<br>Profile
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+function goPage(page){
+    window.location = page;
+}
+
+function logout(){
+    alert("Logged out successfully");
+    window.location = "login.html";
+}
+
+</script>
+
+</body>
+</html>

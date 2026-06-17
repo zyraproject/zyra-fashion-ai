@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zyra - User Details</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff4b8b,#ff8c42);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    width:330px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:13px;
+    color:#777;
+    margin-bottom:15px;
+}
+
+.section{
+    margin-top:15px;
+}
+
+label{
+    font-size:13px;
+    margin-bottom:5px;
+    display:block;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>👤 Your Details</h2>
+<p class="subtitle">Help Zyra understand your style</p>
+
+<div class="section">
+
+<label>Gender</label>
+<select>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Body Type</label>
+<select>
+<option>Slim</option>
+<option>Average</option>
+<option>Athletic</option>
+<option>Heavy</option>
+</select>
+
+</div>
+
+<div class="section">
+
+<label>Vein Colour (Wrist)</label>
+<select>
+<option>Blue</option>
+<option>Green</option>
+<option>Purple</option>
+</select>
+
+<label>Vein Colour (Elbow)</label>
+<select>
+<option>Blue</option>
+<option>Green</option>
+<option>Purple</option>
+</select>
+
+</div>
+
+<div class="section">
+
+<label>Height (cm)</label>
+<input type="number" placeholder="Enter height">
+
+<label>Weight (kg)</label>
+<input type="number" placeholder="Enter weight">
+
+</div>
+
+<button onclick="saveDetails()">
+Continue →
+</button>
+
+</div>
+
+<script>
+
+async function saveDetails(){
+
+    let selects = document.querySelectorAll("select");
+
+    let data = {
+        body: selects[1].value,
+        color: selects[2].value,
+        occasion: "casual"
+    };
+
+    try {
+
+        // 🔹 Send user details to backend
+        await fetch("http://127.0.0.1:8000/details", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+
+        // 🔹 Get AI recommendation
+        let res = await fetch("http://127.0.0.1:8000/recommend", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+
+        let result = await res.json();
+
+        console.log("AI Result:", result);
+
+        // 🔹 Store result
+        localStorage.setItem("outfit", result.outfit);
+
+        // 🔹 Go to next page
+        window.location = "upload.html";
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Backend connection failed ❌");
+    }
+}
+
+</script>
+
+</body>
+</html>

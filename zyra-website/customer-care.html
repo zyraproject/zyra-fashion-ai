@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zyra Customer Support</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#7b5cff,#ff4b8b,#ff8c42);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.phone{
+    width:380px;
+    height:720px;
+    background:white;
+    border-radius:25px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* Topbar */
+.topbar{
+    padding:15px;
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    color:white;
+    display:flex;
+    align-items:center;
+}
+
+.back{
+    cursor:pointer;
+    margin-right:10px;
+}
+
+.title{
+    font-weight:600;
+}
+
+/* Content */
+.content{
+    flex:1;
+    padding:20px;
+    overflow:auto;
+}
+
+.card{
+    background:#f8f8f8;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+.btn{
+    display:block;
+    text-align:center;
+    padding:12px;
+    border-radius:10px;
+    margin-top:10px;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.call{
+    background:#28a745;
+    color:white;
+}
+
+.email{
+    background:#007bff;
+    color:white;
+}
+
+.chat{
+    background:#ff4b8b;
+    color:white;
+}
+
+/* Footer */
+.footer{
+    font-size:12px;
+    color:#777;
+    text-align:center;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- Topbar -->
+<div class="topbar">
+<div class="back" onclick="goBack()">⬅</div>
+<div class="title">Customer Support</div>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+<div class="card">
+<h3>About Zyra</h3>
+<p>Zyra is an AI Fashion Stylist startup created by Siddhu to help users choose the best outfits using AI technology.</p>
+</div>
+
+<div class="card">
+<h3>Contact Us</h3>
+
+<a href="tel:+919999999999" class="btn call">
+📞 Call Support
+</a>
+
+<a href="mailto:yourgmail@gmail.com" class="btn email">
+📧 Send Email
+</a>
+
+<a href="ai-chat.html" class="btn chat">
+💬 Chat with AI
+</a>
+
+</div>
+
+<div class="card">
+<h3>Support Timings</h3>
+<p>Monday - Saturday<br>9:00 AM - 6:00 PM</p>
+</div>
+
+<div class="footer">
+© 2026 Zyra · Built by vyshu 🚀
+</div>
+
+</div>
+
+</div>
+
+<script>
+function goBack(){
+    window.location="dashboard.html";
+}
+</script>
+
+</body>
+</html>

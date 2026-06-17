@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zyra Rewards</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#7b5cff,#ff4b8b,#ff8c42);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.phone{
+    width:380px;
+    height:720px;
+    background:white;
+    border-radius:25px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* Topbar */
+.topbar{
+    padding:15px;
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    color:white;
+    display:flex;
+    align-items:center;
+}
+
+.back{
+    margin-right:10px;
+    cursor:pointer;
+}
+
+.title{
+    font-weight:600;
+}
+
+/* Content */
+.content{
+    flex:1;
+    padding:20px;
+    overflow:auto;
+}
+
+/* Coin Card */
+.coins{
+    background:linear-gradient(135deg,#ff4b8b,#ff8c42);
+    color:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.coins h2{
+    font-size:28px;
+}
+
+.coins p{
+    font-size:13px;
+}
+
+/* Task Cards */
+.card{
+    background:#f9f9f9;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.btn{
+    background:#ff4b8b;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:12px;
+}
+
+.btn:hover{
+    opacity:0.9;
+}
+
+/* Redeem */
+.redeem{
+    margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- Topbar -->
+<div class="topbar">
+<div class="back" onclick="goBack()">⬅</div>
+<div class="title">🎁 Rewards</div>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+<!-- Coins -->
+<div class="coins">
+<h2 id="coinCount">120</h2>
+<p>Your Zyra Coins</p>
+</div>
+
+<!-- Earn Section -->
+<div class="card">
+<span>👤 Complete Profile</span>
+<button class="btn" onclick="earn(20)">+20</button>
+</div>
+
+<div class="card">
+<span>📸 Upload Outfit</span>
+<button class="btn" onclick="earn(10)">+10</button>
+</div>
+
+<div class="card">
+<span>🤖 Use AI Chat</span>
+<button class="btn" onclick="earn(5)">+5</button>
+</div>
+
+<div class="card">
+<span>👥 Refer a Friend</span>
+<button class="btn" onclick="earn(50)">+50</button>
+</div>
+
+<!-- Redeem Section -->
+<div class="redeem">
+<h3>Redeem Rewards</h3>
+
+<div class="card">
+<span>🛍️ ₹50 Coupon</span>
+<button class="btn">Redeem</button>
+</div>
+
+<div class="card">
+<span>👕 Free Styling Guide</span>
+<button class="btn">Redeem</button>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let coins = 120;
+
+function earn(value){
+    coins += value;
+    document.getElementById("coinCount").innerText = coins;
+    alert("You earned " + value + " coins!");
+}
+
+function goBack(){
+    window.location = "profile.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zyra Categories</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#7b5cff,#ff4b8b,#ff8c42);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Phone */
+.phone{
+    width:380px;
+    height:720px;
+    background:white;
+    border-radius:25px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* Topbar */
+.topbar{
+    padding:18px;
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    color:white;
+    text-align:center;
+    font-weight:600;
+    font-size:18px;
+}
+
+/* Grid */
+.categories{
+    flex:1;
+    padding:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+/* Cards */
+.box{
+    background:#f8f8f8;
+    border-radius:16px;
+    padding:25px 10px;
+    text-align:center;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.box:hover{
+    background:#ffe3ef;
+    transform:translateY(-5px);
+}
+
+/* Icons inside */
+.box span{
+    font-size:28px;
+    display:block;
+    margin-bottom:10px;
+}
+
+/* Navbar */
+.navbar{
+    height:70px;
+    background:#fafafa;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.icon{
+    text-align:center;
+    font-size:13px;
+    text-decoration:none;
+    color:#555;
+}
+
+.icon.active{
+    color:#ff4b8b;
+    font-weight:600;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<div class="topbar">
+📂 Categories
+</div>
+
+<div class="categories">
+
+<div class="box" onclick="window.location='details.html'">
+<span>👤</span>
+Body Analysis
+</div>
+
+<div class="box" onclick="window.location='recommendation.html'">
+<span>🎨</span>
+Colour Analysis
+</div>
+
+<div class="box" onclick="window.location='recommendation.html'">
+<span>👜</span>
+Accessories
+</div>
+
+<div class="box" onclick="window.location='recommendation.html'">
+<span>👟</span>
+Shoes
+</div>
+
+<div class="box" onclick="window.location='recommendation.html'">
+<span>💇‍♂️</span>
+Hair Styling
+</div>
+
+<div class="box" onclick="window.location='closet.html'">
+<span>👕</span>
+My Closet
+</div>
+
+</div>
+
+<div class="navbar">
+
+<a href="dashboard.html" class="icon">
+🏠<br>Home
+</a>
+
+<a href="camera.html" class="icon">
+📷<br>Camera
+</a>
+
+<a href="categories.html" class="icon active">
+📂<br>Categories
+</a>
+
+<a href="profile.html" class="icon">
+👤<br>Profile
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

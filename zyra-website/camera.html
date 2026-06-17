@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zyra Camera</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#7b5cff,#ff4b8b,#ff8c42);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.phone{
+    width:380px;
+    height:720px;
+    background:white;
+    border-radius:25px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+.topbar{
+    padding:18px;
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    color:white;
+    text-align:center;
+    font-weight:600;
+    font-size:18px;
+}
+
+.camera-area{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+}
+
+video{
+    width:260px;
+    height:200px;
+    border-radius:15px;
+    object-fit:cover;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    margin-bottom:20px;
+}
+
+button{
+    width:240px;
+    padding:14px;
+    margin:8px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.scan{
+    background:linear-gradient(90deg,#ff4b8b,#ff6f9c);
+    color:white;
+    font-weight:600;
+}
+
+.upload{
+    background:#333;
+    color:white;
+}
+
+.navbar{
+    height:70px;
+    background:#fafafa;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+.icon{
+    text-align:center;
+    font-size:13px;
+    text-decoration:none;
+    color:#555;
+}
+
+.icon.active{
+    color:#ff4b8b;
+    font-weight:600;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="phone">
+
+<div class="topbar">
+📷 Camera
+</div>
+
+<div class="camera-area">
+
+<video id="video" autoplay></video>
+
+<button class="scan" onclick="startCamera()">
+Start Camera
+</button>
+
+<!-- ✅ Updated button -->
+<button class="scan" onclick="processImage()">
+Scan Outfit
+</button>
+
+<button class="upload" onclick="window.location='upload.html'">
+Upload Photo
+</button>
+
+</div>
+
+<div class="navbar">
+
+<a href="dashboard.html" class="icon">
+🏠<br>Home
+</a>
+
+<a href="camera.html" class="icon active">
+📷<br>Camera
+</a>
+
+<a href="categories.html" class="icon">
+📂<br>Categories
+</a>
+
+<a href="profile.html" class="icon">
+👤<br>Profile
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+// Start Camera
+function startCamera(){
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+        document.getElementById("video").srcObject = stream;
+    })
+    .catch(err => {
+        alert("Camera access denied");
+    });
+}
+
+// ✅ New Function Added
+function processImage(){
+    window.location = "processing.html";
+}
+
+</script>
+
+</body>
+</html>
